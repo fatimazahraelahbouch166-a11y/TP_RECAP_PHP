@@ -1,0 +1,17 @@
+<?php
+$connexion = new PDO("mysql:host=localhost;dbname=gestion_projets","root","");
+$connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+if(isset($_POST['btn'])){
+    $nom = $_POST['nom'];
+    $desc = $_POST['description'];
+    $connexion->prepare("INSERT INTO technologies(nom, description) VALUES (?,?)")->execute([$nom,$desc]);
+    header("Location: list.php");
+    exit;
+}
+?>
+<h2>Ajouter Technologie</h2>
+<form method="post">
+Nom : <input type="text" name="nom"><br>
+Description : <input type="text" name="description"><br>
+<input type="submit" name="btn" value="Ajouter">
+</form>
